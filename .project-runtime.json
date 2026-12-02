@@ -1,0 +1,38 @@
+{
+  "project_shape": "fullstack",
+  "language": "Go + JavaScript",
+  "runtime": "Go >=1.23 and a modern browser",
+  "platforms": [
+    "linux"
+  ],
+  "source_extensions": [
+    ".go",
+    ".js"
+  ],
+  "testing": "deferred",
+  "build_command": "mkdir -p build && CGO_ENABLED=0 go build -o build/workbench ./cmd/workbench",
+  "start_command": "./build/workbench -addr 127.0.0.1:8080",
+  "default_port": 8080,
+  "workflow_checks": [
+    {
+      "workflow_id": "format",
+      "command": "./build/workbench -check format"
+    },
+    {
+      "workflow_id": "reference",
+      "command": "./build/workbench -check reference"
+    },
+    {
+      "workflow_id": "axis",
+      "command": "./build/workbench -check axis"
+    },
+    {
+      "workflow_id": "beam",
+      "command": "./build/workbench -check beam"
+    },
+    {
+      "workflow_id": "gap",
+      "command": "./build/workbench -check gap"
+    }
+  ]
+}

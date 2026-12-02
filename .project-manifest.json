@@ -1,0 +1,190 @@
+{
+  "name": "solo-0075-polar-mic",
+  "product_title": "传声器指向测量台",
+  "project_shape": "fullstack",
+  "modules": [
+    {
+      "id": "internal/measure/aggregate.go",
+      "path": "internal/measure/aggregate.go",
+      "symbols": [
+        "aggregate"
+      ]
+    },
+    {
+      "id": "internal/measure/angles.go",
+      "path": "internal/measure/angles.go",
+      "symbols": [
+        "angleBrackets"
+      ]
+    },
+    {
+      "id": "internal/measure/beam.go",
+      "path": "internal/measure/beam.go",
+      "symbols": [
+        "beam",
+        "crossing"
+      ]
+    },
+    {
+      "id": "internal/measure/calibrate.go",
+      "path": "internal/measure/calibrate.go",
+      "symbols": [
+        "calibrate"
+      ]
+    },
+    {
+      "id": "internal/measure/grid.go",
+      "path": "internal/measure/grid.go",
+      "symbols": [
+        "order"
+      ]
+    },
+    {
+      "id": "internal/measure/measure.go",
+      "path": "internal/measure/measure.go",
+      "symbols": [
+        "Analyze"
+      ]
+    },
+    {
+      "id": "internal/measure/metrics.go",
+      "path": "internal/measure/metrics.go",
+      "symbols": [
+        "atAngle",
+        "metrics"
+      ]
+    },
+    {
+      "id": "internal/measure/spectrum.go",
+      "path": "internal/measure/spectrum.go",
+      "symbols": [
+        "analyze"
+      ]
+    },
+    {
+      "id": "internal/measure/validate.go",
+      "path": "internal/measure/validate.go",
+      "symbols": [
+        "validate"
+      ]
+    },
+    {
+      "id": "internal/measure/wav.go",
+      "path": "internal/measure/wav.go",
+      "symbols": [
+        "DecodeWAV"
+      ]
+    },
+    {
+      "id": "internal/measure/window.go",
+      "path": "internal/measure/window.go",
+      "symbols": [
+        "window"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "format",
+      "name": "解析同步测量文件",
+      "entry": "导入测量 JSON",
+      "success": "读取两轨 PCM 并检查采样率与窗数",
+      "failure": "单声道、截断或异采样率失败",
+      "verification": "./build/workbench -check format",
+      "steps": [
+        "internal/measure/wav.go (DecodeWAV)",
+        "internal/measure/validate.go (validate)",
+        "internal/measure/measure.go (Analyze)",
+        "internal/measure/spectrum.go (analyze)"
+      ],
+      "module_ids": [
+        "internal/measure/wav.go",
+        "internal/measure/validate.go",
+        "internal/measure/measure.go",
+        "internal/measure/spectrum.go"
+      ]
+    },
+    {
+      "id": "reference",
+      "name": "以同步参考估计频带响应",
+      "entry": "计算测量",
+      "success": "同一频带使用独立参考通道估计电平、相位和相干性",
+      "failure": "参考静音或相干不足留出缺测",
+      "verification": "./build/workbench -check reference",
+      "steps": [
+        "internal/measure/window.go (window)",
+        "internal/measure/spectrum.go (analyze)",
+        "internal/measure/aggregate.go (aggregate)"
+      ],
+      "module_ids": [
+        "internal/measure/window.go",
+        "internal/measure/spectrum.go",
+        "internal/measure/aggregate.go"
+      ]
+    },
+    {
+      "id": "axis",
+      "name": "建立轴向基准",
+      "entry": "查看所选频带的极图",
+      "success": "零度为 0 dB，报告仍保留绝对轴向电平",
+      "failure": "缺少有效零度时无法报告相对轴向量",
+      "verification": "./build/workbench -check axis",
+      "steps": [
+        "internal/measure/grid.go (order)",
+        "internal/measure/calibrate.go (calibrate)",
+        "internal/measure/measure.go (Analyze)"
+      ],
+      "module_ids": [
+        "internal/measure/grid.go",
+        "internal/measure/calibrate.go",
+        "internal/measure/measure.go"
+      ]
+    },
+    {
+      "id": "beam",
+      "name": "半功率与前后比",
+      "entry": "查看所选频带的指标",
+      "success": "从相邻有证据的方位估计半功率交点和前后比",
+      "failure": "极图中孤立采样不能完成插值",
+      "verification": "./build/workbench -check beam",
+      "steps": [
+        "internal/measure/beam.go (beam)",
+        "internal/measure/angles.go (angleBrackets)",
+        "internal/measure/metrics.go (metrics)"
+      ],
+      "module_ids": [
+        "internal/measure/beam.go",
+        "internal/measure/angles.go",
+        "internal/measure/metrics.go"
+      ]
+    },
+    {
+      "id": "gap",
+      "name": "断开证据不足的角段",
+      "entry": "设定角距门限后重算",
+      "success": "角段断开且报告保留独立有效采样",
+      "failure": "跨度超限时不生成相交点",
+      "verification": "./build/workbench -check gap",
+      "steps": [
+        "internal/measure/grid.go (order)",
+        "internal/measure/beam.go (crossing)",
+        "internal/measure/metrics.go (atAngle)",
+        "internal/measure/measure.go (Analyze)"
+      ],
+      "module_ids": [
+        "internal/measure/grid.go",
+        "internal/measure/beam.go",
+        "internal/measure/metrics.go",
+        "internal/measure/measure.go"
+      ]
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "reference_normalization",
+      "frequency_domain_analysis",
+      "angular_interpolation",
+      "evidence_gating"
+    ]
+  }
+}
