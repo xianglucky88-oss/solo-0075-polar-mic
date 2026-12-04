@@ -41,6 +41,8 @@ func Analyze(input Input) (Report, error) {
 	for i := range report.Bands {
 		calibrate(&report.Bands[i])
 		metrics(&report.Bands[i], input.MaxGap)
+		report.Bands[i].Lobes = segmentLobes(report.Bands[i].Points, input.MaxGap)
 	}
+	report.Tracking = trackBands(report.Bands)
 	return report, nil
 }

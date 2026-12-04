@@ -9,7 +9,16 @@ import (
 const endpoint = "/api/polar-mic"
 
 func Routes() webkit.Routes {
-	return webkit.Routes{Path: endpoint, BodyLimit: 20 << 20, Sample: func() any { return sample() }, Work: work, Checks: checks()}
+	return webkit.Routes{
+		Path:      endpoint,
+		BodyLimit: 20 << 20,
+		Sample:    func() any { return sample() },
+		SampleCases: map[string]func() any{
+			"dual": func() any { return dualInput() },
+		},
+		Work:   work,
+		Checks: checks(),
+	}
 }
 func work(w http.ResponseWriter, r *http.Request) {
 	var input measure.Input

@@ -40,6 +40,24 @@
       ]
     },
     {
+      "id": "internal/measure/lobes.go",
+      "path": "internal/measure/lobes.go",
+      "symbols": [
+        "segmentLobes",
+        "trackPair",
+        "arcOverlap"
+      ]
+    },
+    {
+      "id": "internal/product/dual.go",
+      "path": "internal/product/dual.go",
+      "symbols": [
+        "dualInput",
+        "VerifyDualReport",
+        "lobesCheck"
+      ]
+    },
+    {
       "id": "internal/measure/measure.go",
       "path": "internal/measure/measure.go",
       "symbols": [
@@ -176,6 +194,26 @@
         "internal/measure/beam.go",
         "internal/measure/metrics.go",
         "internal/measure/measure.go"
+      ]
+    },
+    {
+      "id": "lobes",
+      "name": "双叶多瓣跨带跟踪验收",
+      "entry": "载入双频双叶验收资料",
+      "success": "跨零段合并、强弱交换、等宽争议配对保留待查且未证实端不报宽度",
+      "failure": "并列方案被静默二选一、跨零段未合并或无证据交点",
+      "verification": "./build/workbench -check lobes",
+      "steps": [
+        "internal/product/dual.go (dualInput/VerifyDualReport)",
+        "internal/measure/lobes.go (segmentLobes)",
+        "internal/measure/lobes.go (trackPair)",
+        "internal/measure/measure.go (Analyze)"
+      ],
+      "module_ids": [
+        "internal/product/dual.go",
+        "internal/measure/lobes.go",
+        "internal/measure/measure.go",
+        "internal/webkit/check.go"
       ]
     }
   ],

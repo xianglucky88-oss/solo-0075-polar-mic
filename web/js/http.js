@@ -7,6 +7,7 @@ export function client(path) {
     }
     return {
         sample: () => request(`${path}/sample`),
+        sampleCase: name => request(`${path}/sample/${encodeURIComponent(name)}`),
         run: value => request(path, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },

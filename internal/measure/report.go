@@ -21,10 +21,12 @@ type Band struct {
 	AxisDB    *float64  `json:"axis_db"`
 	FrontBack *float64  `json:"front_back"`
 	Width     Width     `json:"width"`
+	Lobes     []Lobe    `json:"lobes"`
 	Points    []Reading `json:"points"`
 }
 type Report struct {
-	Rate   int     `json:"rate"`
-	Bands  []Band  `json:"bands"`
-	MaxGap float64 `json:"max_gap"`
+	Rate     int     `json:"rate"`
+	Bands    []Band  `json:"bands"`
+	Tracking []Track `json:"tracking"`
+	MaxGap   float64 `json:"max_gap"`
 }

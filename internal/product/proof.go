@@ -9,6 +9,7 @@ import (
 
 func checks() map[string]webkit.Check {
 	return map[string]webkit.Check{
+		"lobes": func(p webkit.Probe) error { return lobesCheck(p) },
 		"axis": func(p webkit.Probe) error {
 			var in measure.Input
 			var r measure.Report

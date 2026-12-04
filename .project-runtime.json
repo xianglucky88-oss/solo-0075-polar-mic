@@ -33,6 +33,10 @@
     {
       "workflow_id": "gap",
       "command": "./build/workbench -check gap"
+    },
+    {
+      "workflow_id": "lobes",
+      "command": "./build/workbench -check lobes"
     }
   ]
 }
