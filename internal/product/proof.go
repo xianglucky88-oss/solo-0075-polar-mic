@@ -9,6 +9,7 @@ import (
 
 func checks() map[string]webkit.Check {
 	return map[string]webkit.Check{
+		"sweep": func(p webkit.Probe) error { return sweepCheck(p) },
 		"axis": func(p webkit.Probe) error {
 			var in measure.Input
 			var r measure.Report

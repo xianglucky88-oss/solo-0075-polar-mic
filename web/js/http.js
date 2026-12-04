@@ -7,6 +7,7 @@ export function client(path) {
     }
     return {
         sample: () => request(`${path}/sample`),
+        sweepSample: () => request(`${path}/sweep-sample`),
         run: value => request(path, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },

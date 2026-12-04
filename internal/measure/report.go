@@ -24,7 +24,8 @@ type Band struct {
 	Points    []Reading `json:"points"`
 }
 type Report struct {
-	Rate   int     `json:"rate"`
-	Bands  []Band  `json:"bands"`
-	MaxGap float64 `json:"max_gap"`
+	Rate       int               `json:"rate"`
+	Bands      []Band            `json:"bands"`
+	MaxGap     float64           `json:"max_gap"`
+	Acceptance *AcceptanceReport `json:"acceptance,omitempty"`
 }

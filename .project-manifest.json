@@ -81,6 +81,30 @@
       "symbols": [
         "window"
       ]
+    },
+    {
+      "id": "internal/measure/acceptance.go",
+      "path": "internal/measure/acceptance.go",
+      "symbols": [
+        "Acceptance",
+        "buildArc",
+        "diagnoseConflict"
+      ]
+    },
+    {
+      "id": "internal/measure/lp.go",
+      "path": "internal/measure/lp.go",
+      "symbols": [
+        "solveLP"
+      ]
+    },
+    {
+      "id": "internal/measure/scenario_sweep.go",
+      "path": "internal/measure/scenario_sweep.go",
+      "symbols": [
+        "SweepScenario",
+        "CloneInput"
+      ]
     }
   ],
   "workflows": [
@@ -177,6 +201,30 @@
         "internal/measure/metrics.go",
         "internal/measure/measure.go"
       ]
+    },
+    {
+      "id": "sweep",
+      "name": "扫测单辅助平面指向因子验收",
+      "entry": "载入工单与匀速扫测单，按频带查看因子范围/结论，停用单张扫测重算",
+      "success": "定点单独跨门槛待查；两张重叠且同跨缺站的扫测合用后整段达标判通过；改动一张后两张各自可行却共同无解时点名冲突单",
+      "failure": "轴向缺测、扫测频率与该带实际频率不符、累计范围非法或联合约束无解",
+      "verification": "./build/workbench -check sweep",
+      "steps": [
+        "internal/measure/scenario_sweep.go (SweepScenario)",
+        "internal/measure/acceptance.go (Acceptance, diagnoseConflict)",
+        "internal/measure/lp.go (solveLP)",
+        "internal/product/sweep_check.go (sweepCheck)",
+        "web/js/acceptance.js (renderAcceptance)",
+        "web/js/plot.js (drawPlot sweep arcs and missing stations)"
+      ],
+      "module_ids": [
+        "internal/measure/acceptance.go",
+        "internal/measure/lp.go",
+        "internal/measure/scenario_sweep.go",
+        "internal/product/sweep_check.go",
+        "web/js/acceptance.js",
+        "web/js/plot.js"
+      ]
     }
   ],
   "complexity": {
@@ -184,7 +232,9 @@
       "reference_normalization",
       "frequency_domain_analysis",
       "angular_interpolation",
-      "evidence_gating"
+      "evidence_gating",
+      "interval_constraint_solving",
+      "conflict_localization"
     ]
   }
 }
