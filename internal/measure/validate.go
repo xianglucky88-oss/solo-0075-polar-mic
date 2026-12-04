@@ -20,5 +20,26 @@ func validate(input Input) error {
 			return fmt.Errorf("频点必须严格递增且在 20 至 40000 Hz")
 		}
 	}
+	if input.Timing != nil {
+		if err := validateTiming(input.Timing); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func validateTiming(spec *TimingSpec) error {
+	if spec.PhaseToleranceDeg <= 0 || spec.PhaseToleranceDeg > 180 {
+		return fmt.Errorf("每频相位误差须在 0 到 180 度之间")
+	}
+	if spec.DelayToleranceSec <= 0 {
+		return fmt.Errorf("相邻站延迟差容差须为正值")
+	}
+	if spec.MaxGapDeg < 5 || spec.MaxGapDeg > 360 {
+		return fmt.Errorf("授时最大跨角须在 5° 到 360° 之间")
+	}
+	if spec.MarkerWindowSec < 0 {
+		return fmt.Errorf("起始标记允许窗口不能为负")
+	}
 	return nil
 }

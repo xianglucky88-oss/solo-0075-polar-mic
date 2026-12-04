@@ -30,8 +30,8 @@ func Analyze(input Input) (Report, error) {
 		}
 		for i, sum := range spectra {
 			row := aggregate(sum, windows, input.FFT, input.MinimumCoherence)
-			if recording.Clips > 0 {
-				row = Reading{Status: "clipped"}
+			if recording.Clips > 0 && row.Status == "measured" {
+				row = Reading{Status: "clipped", RefPhase: row.RefPhase, Coherence: row.Coherence, Windows: windows}
 			}
 			row.Angle, row.Clips, row.Windows = d.angle, recording.Clips, windows
 			report.Bands[i].Actual = actual[i]
@@ -41,6 +41,21 @@ func Analyze(input Input) (Report, error) {
 	for i := range report.Bands {
 		calibrate(&report.Bands[i])
 		metrics(&report.Bands[i], input.MaxGap)
+	}
+	if input.Timing != nil {
+		var closing *Recording
+		if input.Timing.Closing != nil {
+			rec, err := DecodeWAV(input.Timing.Closing.WAV)
+			if err != nil {
+				return Report{}, fmt.Errorf("收尾录音：%w", err)
+			}
+			if rec.Rate != report.Rate {
+				return Report{}, fmt.Errorf("收尾录音须与各站使用同一采样率")
+			}
+			closing = &rec
+		}
+		timing := timingAudit(*input.Timing, grid, report.Rate, input.FFT, report.Bands, closing)
+		report.Timing = &timing
 	}
 	return report, nil
 }

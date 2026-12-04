@@ -7,8 +7,9 @@ import (
 )
 
 type tally struct {
-	cross   complex128
-	in, out float64
+	cross     complex128
+	reference complex128
+	in, out   float64
 }
 
 func square(c complex128) float64 { return real(c)*real(c) + imag(c)*imag(c) }
@@ -40,6 +41,7 @@ func analyze(r Recording, size int, hz []float64) ([]tally, []float64, int, erro
 		fft(b)
 		for i, bin := range bins {
 			sums[i].cross += a[bin] * cmplx.Conj(b[bin])
+			sums[i].reference += b[bin]
 			sums[i].in += square(b[bin])
 			sums[i].out += square(a[bin])
 		}

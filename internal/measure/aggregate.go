@@ -11,11 +11,12 @@ func aggregate(s tally, windows, size int, minimum float64) Reading {
 		return Reading{Status: "output_silent"}
 	}
 	coherence := min(1, square(s.cross)/(s.in*s.out))
+	refPhase := math.Atan2(imag(s.reference), real(s.reference)) * 180 / math.Pi
 	if coherence < minimum || square(s.cross) == 0 {
-		return Reading{Status: "incoherent", Coherence: coherence}
+		return Reading{Status: "incoherent", Coherence: coherence, RefPhase: &refPhase}
 	}
 	h := s.cross / complex(s.in, 0)
 	gain := 10 * math.Log10(square(h))
 	phase := math.Atan2(imag(h), real(h)) * 180 / math.Pi
-	return Reading{Status: "measured", GainDB: &gain, Phase: &phase, Coherence: coherence}
+	return Reading{Status: "measured", GainDB: &gain, Phase: &phase, RefPhase: &refPhase, Coherence: coherence}
 }
