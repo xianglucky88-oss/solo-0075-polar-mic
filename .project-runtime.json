@@ -33,6 +33,22 @@
     {
       "workflow_id": "gap",
       "command": "./build/workbench -check gap"
+    },
+    {
+      "workflow_id": "track",
+      "command": "./build/workbench -check track"
+    },
+    {
+      "workflow_id": "resume",
+      "command": "./build/workbench -check resume"
+    },
+    {
+      "workflow_id": "ambiguity",
+      "command": "./build/workbench -check ambiguity"
+    },
+    {
+      "workflow_id": "deviation",
+      "command": "./build/workbench -check deviation"
     }
   ]
 }

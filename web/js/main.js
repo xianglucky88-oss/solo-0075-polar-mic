@@ -16,7 +16,7 @@ function selectBand() {
 const workspace = boot('/api/polar-mic', (result, input) => {
     measured = result;
     sources = input;
-    frequency.replaceChildren(...result.bands.map((band, index) => new Option(`${band.actual} Hz`, index)));
+    frequency.replaceChildren(...result.bands.map((band, index) => new Option(band.name ? `${band.name}（${band.actual} Hz）` : `${band.actual} Hz`, index)));
     selectBand();
 });
 frequency.addEventListener('change', selectBand);

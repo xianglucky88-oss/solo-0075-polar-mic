@@ -33,6 +33,13 @@
       ]
     },
     {
+      "id": "internal/measure/detect.go",
+      "path": "internal/measure/detect.go",
+      "symbols": [
+        "detectTones"
+      ]
+    },
+    {
       "id": "internal/measure/grid.go",
       "path": "internal/measure/grid.go",
       "symbols": [
@@ -59,6 +66,13 @@
       "path": "internal/measure/spectrum.go",
       "symbols": [
         "analyze"
+      ]
+    },
+    {
+      "id": "internal/measure/track.go",
+      "path": "internal/measure/track.go",
+      "symbols": [
+        "track"
       ]
     },
     {
@@ -175,6 +189,76 @@
         "internal/measure/grid.go",
         "internal/measure/beam.go",
         "internal/measure/metrics.go",
+        "internal/measure/measure.go"
+      ]
+    },
+    {
+      "id": "track",
+      "name": "跟踪双激励各时段频率",
+      "entry": "导入双激励工单",
+      "success": "两路一起跳频格仍按漂移锥保持身份，拾音响应分别归属",
+      "failure": "同频格或身份多解的窗不用于估计",
+      "verification": "./build/workbench -check track",
+      "steps": [
+        "internal/measure/detect.go (detectTones)",
+        "internal/measure/track.go (track)",
+        "internal/measure/measure.go (Analyze)"
+      ],
+      "module_ids": [
+        "internal/measure/detect.go",
+        "internal/measure/track.go",
+        "internal/measure/measure.go"
+      ]
+    },
+    {
+      "id": "resume",
+      "name": "停发接回与旁瓣抑制",
+      "entry": "计算双激励测量",
+      "success": "中断路重新出现时按漂移锥接回，旁瓣强于停发路也不误认",
+      "failure": "停发段未剔除或身份接错即失败",
+      "verification": "./build/workbench -check resume",
+      "steps": [
+        "internal/measure/detect.go (detectTones)",
+        "internal/measure/track.go (track)",
+        "internal/measure/aggregate.go (aggregate)"
+      ],
+      "module_ids": [
+        "internal/measure/detect.go",
+        "internal/measure/track.go",
+        "internal/measure/aggregate.go"
+      ]
+    },
+    {
+      "id": "ambiguity",
+      "name": "多解接回的证据恢复",
+      "entry": "双路同时停发后接回",
+      "success": "后续参考证据排除一条路径后恢复归属",
+      "failure": "始终多解的段不报告该激励测值",
+      "verification": "./build/workbench -check ambiguity",
+      "steps": [
+        "internal/measure/track.go (track)",
+        "internal/measure/measure.go (Analyze)"
+      ],
+      "module_ids": [
+        "internal/measure/track.go",
+        "internal/measure/measure.go"
+      ]
+    },
+    {
+      "id": "deviation",
+      "name": "目标频率容差内取值",
+      "entry": "查看激励极图",
+      "success": "仅容差内的可信读数进入该激励极图",
+      "failure": "偏离段计入测值即失败，偏离段可回查",
+      "verification": "./build/workbench -check deviation",
+      "steps": [
+        "internal/measure/track.go (track)",
+        "internal/measure/calibrate.go (calibrate)",
+        "internal/measure/measure.go (Analyze)"
+      ],
+      "module_ids": [
+        "internal/measure/track.go",
+        "internal/measure/calibrate.go",
         "internal/measure/measure.go"
       ]
     }
