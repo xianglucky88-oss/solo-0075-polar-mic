@@ -12,14 +12,18 @@ import (
 	"time"
 )
 
-func Run(args []string, routes Routes) error {
+func Run(args []string, routes []Routes) error {
 	cfg, err := readConfig(args)
 	if err != nil {
 		return err
 	}
 	handler := makeHandler(routes)
 	if cfg.check != "" {
-		return runCheck(handler, routes.Checks, cfg.check)
+		groups := make([]map[string]Check, len(routes))
+		for i, r := range routes {
+			groups[i] = r.Checks
+		}
+		return runCheck(handler, groups, cfg.check)
 	}
 	listener, err := net.Listen("tcp", cfg.address)
 	if err != nil {

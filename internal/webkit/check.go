@@ -13,21 +13,28 @@ type Check func(Probe) error
 
 type Probe struct{ handler http.Handler }
 
-func runCheck(handler http.Handler, checks map[string]Check, name string) error {
-	names := make([]string, 0, len(checks))
-	for key := range checks {
-		names = append(names, key)
+func runCheck(handler http.Handler, groups []map[string]Check, name string) error {
+	names := make([]string, 0)
+	merged := map[string]Check{}
+	for _, checks := range groups {
+		for key, check := range checks {
+			if _, dup := merged[key]; dup {
+				return fmt.Errorf("检查名冲突：%q", key)
+			}
+			merged[key] = check
+			names = append(names, key)
+		}
 	}
 	slices.Sort(names)
 	if name == "all" {
 		for _, key := range names {
-			if err := runCheck(handler, checks, key); err != nil {
+			if err := runCheck(handler, groups, key); err != nil {
 				return err
 			}
 		}
 		return nil
 	}
-	check, ok := checks[name]
+	check, ok := merged[name]
 	if !ok {
 		return fmt.Errorf("未知检查 %q，可用：%v", name, names)
 	}

@@ -8,7 +8,11 @@ import (
 
 const endpoint = "/api/polar-mic"
 
-func Routes() webkit.Routes {
+func Routes() []webkit.Routes {
+	return []webkit.Routes{polarRoutes(), acceptRoutes()}
+}
+
+func polarRoutes() webkit.Routes {
 	return webkit.Routes{Path: endpoint, BodyLimit: 20 << 20, Sample: func() any { return sample() }, Work: work, Checks: checks()}
 }
 func work(w http.ResponseWriter, r *http.Request) {
