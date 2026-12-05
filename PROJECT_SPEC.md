@@ -6,6 +6,8 @@
 
 导入 JSON。`captures` 的每项含 `angle` 和 Base64 编码的 `wav`，左轨接被测传声器，右轨接同步参考。各录音需为同采样率的双声道 PCM16。其余字段为 `fft`、`frequencies`、`minimum_coherence`、`max_gap`。角度单位为度，频率单位为 Hz。
 
+`POST /api/polar-mic/reconcile` 接受同一麦克风分两次装夹的联合项目：`horizontal` 与 `vertical` 各自带 `forward`（零标正向）、`sense`（旋转朝向，±1）、`min_angle`/`max_angle`（有限角度修正范围）、`min_gain`/`max_gain`（独立电参考的固定增益误差范围）和 `captures`。顶层另有 `tolerances`（逐频允许的声压级差，dB）与 `coverage_limit`（主管可签的覆盖边界最大变化，度）。`GET /api/polar-mic/reconcile/sample` 提供内置双装夹样例。
+
 载入或导入一组转台录音，选择频点查看极图、半功率宽度和前后比。逐角度装入原音后可在浏览器音频控件回听，也可下载完整 JSON 测量报告。
 
 ## 计算规则
@@ -21,6 +23,7 @@
 | 建立轴向基准 | 查看所选频带的极图 | 零度为 0 dB，报告仍保留绝对轴向电平 | 缺少有效零度时无法报告相对轴向量 | `axis` |
 | 半功率与前后比 | 查看所选频带的指标 | 从相邻有证据的方位估计半功率交点和前后比 | 极图中孤立采样不能完成插值 | `beam` |
 | 断开证据不足的角段 | 设定角距门限后重算 | 角段断开且报告保留独立有效采样 | 跨度超限时不生成相交点 | `gap` |
+| 两装夹联合复核 | 导入双装夹项目 | 一组装夹角度修正与一个两批增益差解释所有校核频率，签得过的频带给出以共有正轴为基准的已证覆盖 | 竖面装反、两频分别对齐但不能共用修正、背轴缺环分别报矛盾或缺证 | `reconcile`、`flip`、`share`、`backgap` |
 
 ## 模块与边界
 
@@ -31,6 +34,7 @@
 - `internal/measure/beam.go` 提供 `beam`、`crossing`。
 - `internal/measure/calibrate.go` 提供 `calibrate`。
 - `internal/measure/grid.go` 提供 `order`。
+- `internal/measure/reconcile.go` 提供 `Reconcile`。
 - `internal/measure/measure.go` 提供 `Analyze`。
 - `internal/measure/metrics.go` 提供 `atAngle`、`metrics`。
 - `internal/measure/spectrum.go` 提供 `analyze`。

@@ -1,4 +1,4 @@
-:root { color-scheme: dark; --line:#423f56; --accent:#d2fa7b; --error:#ff938b; background:#161525; color:#eeeafc; }
+:root { color-scheme: dark; --line:#423f56; --accent:#d2fa7b; --accent-alt:#7bd4fa; --error:#ff938b; background:#161525; color:#eeeafc; }
 body { padding: 1.7rem clamp(1rem,4vw,4.5rem); }
 header { display:flex; align-items:center; justify-content:space-between; gap:1rem; border-bottom:1px solid var(--line); }
 h1 { font-weight:520; letter-spacing:.05em; }
@@ -7,6 +7,8 @@ main { display:grid; grid-template-columns:minmax(15rem, 27rem) minmax(0,1fr); g
 .grid { fill:none; stroke:#484361; stroke-width:1; }
 .curve { stroke:var(--accent); stroke-width:2; }
 .value { fill:var(--accent); }
+.joint { grid-column:1 / -1; }
+#joint { width:min(100%,28rem); }
 svg text { fill:#d5cde8; font-size:12px; }
 figcaption { margin:.65rem 0; color:#c6bddd; }
 .panel { min-width:0; }

@@ -81,6 +81,13 @@
       "symbols": [
         "window"
       ]
+    },
+    {
+      "id": "internal/measure/reconcile.go",
+      "path": "internal/measure/reconcile.go",
+      "symbols": [
+        "Reconcile"
+      ]
     }
   ],
   "workflows": [
@@ -177,6 +184,24 @@
         "internal/measure/metrics.go",
         "internal/measure/measure.go"
       ]
+    },
+    {
+      "id": "reconcile",
+      "name": "两装夹联合复核",
+      "entry": "导入双装夹项目",
+      "success": "一组装夹角度修正与一个两批增益差解释所有校核频率，签得过的频带给出以共有正轴为基准的已证覆盖",
+      "failure": "竖面装反、两频分别对齐但不能共用修正、背轴缺环分别报矛盾或缺证",
+      "verification": "./build/workbench -check reconcile",
+      "steps": [
+        "internal/measure/reconcile.go (Reconcile)",
+        "internal/measure/spectrum.go (analyze)",
+        "internal/measure/aggregate.go (aggregate)"
+      ],
+      "module_ids": [
+        "internal/measure/reconcile.go",
+        "internal/measure/spectrum.go",
+        "internal/measure/aggregate.go"
+      ]
     }
   ],
   "complexity": {
@@ -184,7 +209,10 @@
       "reference_normalization",
       "frequency_domain_analysis",
       "angular_interpolation",
-      "evidence_gating"
+      "evidence_gating",
+      "joint_correction_search",
+      "ray_evidence",
+      "coverage_signing"
     ]
   }
 }

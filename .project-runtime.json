@@ -33,6 +33,26 @@
     {
       "workflow_id": "gap",
       "command": "./build/workbench -check gap"
+    },
+    {
+      "workflow_id": "reconcile",
+      "command": "./build/workbench -check reconcile"
+    },
+    {
+      "workflow_id": "flip",
+      "command": "./build/workbench -check flip"
+    },
+    {
+      "workflow_id": "share",
+      "command": "./build/workbench -check share"
+    },
+    {
+      "workflow_id": "backgap",
+      "command": "./build/workbench -check backgap"
+    },
+    {
+      "workflow_id": "undetermined",
+      "command": "./build/workbench -check undetermined"
     }
   ]
 }
