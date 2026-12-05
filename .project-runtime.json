@@ -23,6 +23,14 @@
       "command": "./build/workbench -check reference"
     },
     {
+      "workflow_id": "takes",
+      "command": "./build/workbench -check takes"
+    },
+    {
+      "workflow_id": "timing",
+      "command": "./build/workbench -check timing"
+    },
+    {
       "workflow_id": "axis",
       "command": "./build/workbench -check axis"
     },
@@ -33,6 +41,10 @@
     {
       "workflow_id": "gap",
       "command": "./build/workbench -check gap"
+    },
+    {
+      "workflow_id": "conflict",
+      "command": "./build/workbench -check conflict"
     }
   ]
 }

@@ -12,6 +12,15 @@ func validate(input Input) error {
 	if input.MaxGap < 5 || input.MaxGap > 180 {
 		return fmt.Errorf("最大插值角距应在 5° 到 180° 之间")
 	}
+	if input.TimingTolerance < 0 || input.TimingTolerance > 2 {
+		return fmt.Errorf("对时误差应在 0 到 2 ms 之间")
+	}
+	if input.PhaseTolerance <= 0 || input.PhaseTolerance > 180 {
+		return fmt.Errorf("相位误差应在 0° 到 180° 之间")
+	}
+	if input.AmplitudeTolerance <= 0 || input.AmplitudeTolerance > 24 {
+		return fmt.Errorf("幅值误差应在 0 到 24 dB 之间")
+	}
 	if len(input.Frequencies) < 1 || len(input.Frequencies) > 12 {
 		return fmt.Errorf("需提供 1 至 12 个频点")
 	}

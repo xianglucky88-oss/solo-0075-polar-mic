@@ -123,6 +123,42 @@
       ]
     },
     {
+      "id": "takes",
+      "name": "联合同方向多遍录音",
+      "entry": "导入含重复方位的项目",
+      "success": "削顶窗剔除后，同方向其余有效窗联合出结果，测次保留原始估计与弃用窗",
+      "failure": "窗内任一通道碰满幅即不参加该窗估计",
+      "verification": "./build/workbench -check takes",
+      "steps": [
+        "internal/measure/wav.go (DecodeWAV)",
+        "internal/measure/spectrum.go (analyze)",
+        "internal/measure/aggregate.go (aggregate)"
+      ],
+      "module_ids": [
+        "internal/measure/wav.go",
+        "internal/measure/spectrum.go",
+        "internal/measure/aggregate.go"
+      ]
+    },
+    {
+      "id": "timing",
+      "name": "换到共同参考时序",
+      "entry": "带独立触发标记重算",
+      "success": "固定通道延迟折算成相位后与同时序测次合成",
+      "failure": "超过对时误差的测次不采信",
+      "verification": "./build/workbench -check timing",
+      "steps": [
+        "internal/measure/measure.go (Analyze)",
+        "internal/measure/spectrum.go (rebase)",
+        "internal/measure/aggregate.go (aggregate)"
+      ],
+      "module_ids": [
+        "internal/measure/measure.go",
+        "internal/measure/spectrum.go",
+        "internal/measure/aggregate.go"
+      ]
+    },
+    {
       "id": "axis",
       "name": "建立轴向基准",
       "entry": "查看所选频带的极图",
@@ -176,6 +212,24 @@
         "internal/measure/beam.go",
         "internal/measure/metrics.go",
         "internal/measure/measure.go"
+      ]
+    },
+    {
+      "id": "conflict",
+      "name": "保留冲突读数",
+      "entry": "查看两组等支撑的冲突读数",
+      "success": "角频留冲突，指标不跨过它补值",
+      "failure": "相同可信窗支持两组冲突时不得择一",
+      "verification": "./build/workbench -check conflict",
+      "steps": [
+        "internal/measure/aggregate.go (aggregate)",
+        "internal/measure/beam.go (crossing)",
+        "internal/measure/metrics.go (atAngle)"
+      ],
+      "module_ids": [
+        "internal/measure/aggregate.go",
+        "internal/measure/beam.go",
+        "internal/measure/metrics.go"
       ]
     }
   ],

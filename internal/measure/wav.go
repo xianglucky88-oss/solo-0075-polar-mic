@@ -51,11 +51,17 @@ func DecodeWAV(data []byte) (Recording, error) {
 	if len(samples)%4 != 0 || frames < 1 || frames > min(rate*4, 131072) {
 		return record, fmt.Errorf("PCM 帧数无效或超过限制")
 	}
-	record = Recording{Rate: rate, Mic: make([]float64, frames), Ref: make([]float64, frames)}
+	record = Recording{Rate: rate, Mic: make([]float64, frames), Ref: make([]float64, frames), ClipMic: make([]bool, frames), ClipRef: make([]bool, frames)}
 	for i := 0; i < frames; i++ {
 		left := int16(binary.LittleEndian.Uint16(samples[4*i:]))
 		right := int16(binary.LittleEndian.Uint16(samples[4*i+2:]))
-		if left == -32768 || left == 32767 || right == -32768 || right == 32767 {
+		if left == -32768 || left == 32767 {
+			record.ClipMic[i] = true
+		}
+		if right == -32768 || right == 32767 {
+			record.ClipRef[i] = true
+		}
+		if record.clipped(i) {
 			record.Clips++
 		}
 		record.Mic[i] = float64(left) / 32768
