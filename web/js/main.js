@@ -1,6 +1,7 @@
 import { boot } from './editor.js';
 import { drawPlot } from './plot.js';
 import { readout } from './readout.js';
+import { nullReadout } from './nullreadout.js';
 import { attachAudio } from './listen.js';
 import { save } from './file.js';
 
@@ -12,6 +13,7 @@ function selectBand() {
     const band = measured.bands[Number(frequency.value)];
     drawPlot(document.querySelector('#polar'), band, measured.max_gap);
     readout(band, angle => attachAudio(sources, angle));
+    nullReadout(document.querySelector('#null'), band);
 }
 const workspace = boot('/api/polar-mic', (result, input) => {
     measured = result;

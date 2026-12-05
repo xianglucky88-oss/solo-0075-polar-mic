@@ -15,6 +15,8 @@ mkdir -p build && CGO_ENABLED=0 go build -o build/workbench ./cmd/workbench
 
 载入或导入一组转台录音，选择频点查看极图、半功率宽度和前后比。逐角度装入原音后可在浏览器音频控件回听，也可下载完整 JSON 测量报告。
 
+输入 JSON 可选 `acceptance` 工单：用每站等长且互不重叠的静音块与稳定激发块，按请求频点对同频整圈的参考和拾音真幅度作联合置信判断（计入量化误差），区分未激发、拾音仅给上界与待查，并在零轴可信下界成立时签发相对衰减、给出区间约束的半功率交角。详见 `PROJECT_SPEC.md`。
+
 ## 项目输入
 
 导入 JSON。`captures` 的每项含 `angle` 和 Base64 编码的 `wav`，左轨接被测传声器，右轨接同步参考。各录音需为同采样率的双声道 PCM16。其余字段为 `fft`、`frequencies`、`minimum_coherence`、`max_gap`。角度单位为度，频率单位为 Hz。

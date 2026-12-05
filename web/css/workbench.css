@@ -16,5 +16,12 @@ figcaption { margin:.65rem 0; color:#c6bddd; }
 button,select { padding:.42rem .68rem; background:#302c49; border:1px solid var(--line); border-radius:.28rem; color:inherit; }
 .import,details { display:block; margin:.6rem 0; }
 #status { margin:.6rem 0; }
+#null { margin-top:1.2rem; }
+#null h3 { font-weight:520; margin:1rem 0 .5rem; color:var(--accent); }
+#null p[data-level="ok"] { color:var(--accent); }
+#null p[data-level="warn"] { color:var(--error); }
+#null table { width:100%; border-collapse:collapse; font-size:.82rem; }
+#null th,#null td { padding:.35rem .45rem; border-bottom:1px solid var(--line); text-align:right; }
+#null th:first-child,#null td:first-child { text-align:left; }
 audio { width:min(100%,28rem); }
 @media(max-width:780px){main { grid-template-columns:1fr; } header { align-items:flex-start; flex-direction:column; padding-bottom:1rem; } #polar { max-width:28rem; }}

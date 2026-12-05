@@ -4,6 +4,40 @@
   "project_shape": "fullstack",
   "modules": [
     {
+      "id": "internal/measure/accept.go",
+      "path": "internal/measure/accept.go",
+      "symbols": [
+        "analyzeNullPoint",
+        "runAcceptance",
+        "validateAcceptance"
+      ]
+    },
+    {
+      "id": "internal/measure/acceptstats.go",
+      "path": "internal/measure/acceptstats.go",
+      "symbols": [
+        "chi2Quantile",
+        "noncentralChi2CDF",
+        "noncentralityQuantile"
+      ]
+    },
+    {
+      "id": "internal/measure/acceptbeam.go",
+      "path": "internal/measure/acceptbeam.go",
+      "symbols": [
+        "halfPowerIntervals",
+        "bracketHalfPower"
+      ]
+    },
+    {
+      "id": "internal/measure/acceptdecay.go",
+      "path": "internal/measure/acceptdecay.go",
+      "symbols": [
+        "decayConfirmed",
+        "decaySignOff"
+      ]
+    },
+    {
       "id": "internal/measure/aggregate.go",
       "path": "internal/measure/aggregate.go",
       "symbols": [
@@ -177,6 +211,27 @@
         "internal/measure/metrics.go",
         "internal/measure/measure.go"
       ]
+    },
+    {
+      "id": "accept",
+      "name": "侧后窄陷联合验收",
+      "entry": "带验收工单计算测量",
+      "success": "区分未激发与拾音仅给上界，按置信度给区间并签发衰减与交角",
+      "failure": "削顶或静音证据不足留待查，零轴失去下界不签发",
+      "verification": "./build/workbench -check accept",
+      "steps": [
+        "internal/measure/accept.go (validateAcceptance)",
+        "internal/measure/acceptstats.go (noncentralityQuantile)",
+        "internal/measure/accept.go (analyzeNullPoint)",
+        "internal/measure/acceptdecay.go (decaySignOff)",
+        "internal/measure/acceptbeam.go (halfPowerIntervals)"
+      ],
+      "module_ids": [
+        "internal/measure/accept.go",
+        "internal/measure/acceptstats.go",
+        "internal/measure/acceptbeam.go",
+        "internal/measure/acceptdecay.go"
+      ]
     }
   ],
   "complexity": {
@@ -184,7 +239,9 @@
       "reference_normalization",
       "frequency_domain_analysis",
       "angular_interpolation",
-      "evidence_gating"
+      "evidence_gating",
+      "confidence_interval_estimation",
+      "noncentral_chi_square_inversion"
     ]
   }
 }

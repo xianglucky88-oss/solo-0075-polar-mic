@@ -20,5 +20,8 @@ func validate(input Input) error {
 			return fmt.Errorf("频点必须严格递增且在 20 至 40000 Hz")
 		}
 	}
+	if err := validateAcceptance(input); err != nil {
+		return err
+	}
 	return nil
 }

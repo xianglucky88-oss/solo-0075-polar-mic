@@ -15,7 +15,8 @@ func Analyze(input Input) (Report, error) {
 	for _, f := range input.Frequencies {
 		report.Bands = append(report.Bands, Band{Requested: f, Points: make([]Reading, 0, len(grid))})
 	}
-	for _, d := range grid {
+	recordings := make([]Recording, len(grid))
+	for idx, d := range grid {
 		recording, err := DecodeWAV(input.Captures[d.index].WAV)
 		if err != nil {
 			return Report{}, fmt.Errorf("%g°：%w", d.angle, err)
@@ -24,6 +25,7 @@ func Analyze(input Input) (Report, error) {
 			return Report{}, fmt.Errorf("所有录音须使用同一采样率")
 		}
 		report.Rate = recording.Rate
+		recordings[idx] = recording
 		spectra, actual, windows, err := analyze(recording, input.FFT, input.Frequencies)
 		if err != nil {
 			return Report{}, fmt.Errorf("%g°：%w", d.angle, err)
@@ -41,6 +43,9 @@ func Analyze(input Input) (Report, error) {
 	for i := range report.Bands {
 		calibrate(&report.Bands[i])
 		metrics(&report.Bands[i], input.MaxGap)
+	}
+	if err := runAcceptance(input, grid, recordings, report.Bands); err != nil {
+		return Report{}, err
 	}
 	return report, nil
 }
